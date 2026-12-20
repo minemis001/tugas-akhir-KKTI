@@ -1,0 +1,25 @@
+# Rahasia: jangan pernah di-commit
+.env
+*.key
+*private*.pem
+*.p12
+*.pfx
+vault*.json
+!examples/vault_contoh.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Data uji besar (buat ulang dengan skrip)
+results/*.bin
+results/tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

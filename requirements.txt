@@ -1,0 +1,6 @@
+# Cantumkan versi yang Anda pakai (cek dengan: pip freeze)
+cryptography>=43
+argon2-cffi>=23.1      # Topik 1 dan 2 (Argon2id)
+# ascon>=0.0.9         # Topik 3 (Ascon-AEAD128)
+# matplotlib           # Topik 3 (grafik)
+pytest>=8
