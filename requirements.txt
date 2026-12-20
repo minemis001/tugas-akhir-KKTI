@@ -1,6 +1,11 @@
-# Cantumkan versi yang Anda pakai (cek dengan: pip freeze)
-cryptography>=43
-argon2-cffi>=23.1      # Topik 1 dan 2 (Argon2id)
-# ascon>=0.0.9         # Topik 3 (Ascon-AEAD128)
-# matplotlib           # Topik 3 (grafik)
-pytest>=8
+# Versi di bawah adalah versi yang dipakai saat pengembangan (cek ulang dengan: pip freeze)
+cryptography>=43        # AES-256-GCM, ChaCha20-Poly1305, ARC4 (hanya uji T4); diuji dengan 50.0.2
+argon2-cffi>=23.1       # Argon2id; diuji dengan 25.1.0
+matplotlib>=3.8         # grafik throughput; diuji dengan 3.11.2
+psutil>=5.9             # membaca RAM untuk device_specs.txt; diuji dengan 7.2.2
+pytest>=8               # pengujian; diuji dengan 9.2.0
+
+# Ascon-AEAD128 TIDAK diambil dari PyPI: paket `ascon` 0.0.9 di PyPI masih Ascon v1.2
+# (Ascon-128/128a/80pq) dan tidak mendukung Ascon-AEAD128 (NIST SP 800-232).
+# Implementasi yang dipakai ada di src/vendor/ascon.py (pyascon, CC0) dan diverifikasi
+# dengan vektor uji resmi di tests/test_ascon_kat.py.

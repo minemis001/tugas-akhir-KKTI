@@ -17,6 +17,7 @@ venv/
 # Data uji besar (buat ulang dengan skrip)
 results/*.bin
 results/tmp/
+results/uji_cepat/
 
 # OS / editor
 .DS_Store
