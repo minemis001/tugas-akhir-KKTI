@@ -137,7 +137,7 @@ Perintah yang dipakai: `python src/main.py benchmark --ascon-max-size 1MB`. Asco
 - Ascon-AEAD128 mengikuti implementasi referensi pyascon (mengacu ke draf NIST SP 800-232) dan cocok dengan 19 dari 1089 vektor uji resmi ascon-c yang diuji.
 
 ## 12. Pernyataan Penggunaan AI
-Saya menggunakan **Claude (Anthropic)** untuk menyusun kerangka kode (`src/`), pengujian (`tests/`), diagram arsitektur, dan draf README, serta untuk memeriksa kompatibilitas pustaka Ascon. Saya menggunakan **Gemini (Google)** untuk [ISI: bagian yang dibantu Gemini].
+Saya menggunakan **Claude (Anthropic)** untuk menyusun kerangka kode (`src/`), pengujian (`tests/`), diagram arsitektur, dan draf README, serta untuk memeriksa kompatibilitas pustaka Ascon.
 
 ## 13. Referensi
 1. M. Dworkin, "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC," NIST SP 800-38D, 2007.
