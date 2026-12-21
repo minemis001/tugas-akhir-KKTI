@@ -1,0 +1,14 @@
+Spesifikasi perangkat dan lingkungan uji
+Waktu pencatatan     : 2026-12-21T13:35:17+08:00
+OS                   : Windows-11-10.0.26300-SP0
+CPU                  : Intel(R) Core(TM) Ultra 7 155H
+Jumlah core logis    : 22
+RAM                  : 15.7 GiB
+Python               : 3.14.2 (CPython)
+cryptography         : 51.0.1
+OpenSSL (cryptography): OpenSSL 4.1.1 1 Dec 2026
+argon2-cffi          : 25.1.0
+Ascon-AEAD128        : src/vendor/ascon.py (Python murni, referensi pyascon)
+matplotlib           : 3.11.2
+Argon2id             : t=3, m=65536 KiB, p=4
+Waktu Argon2id (rata-rata 3x): 61.4 ms
