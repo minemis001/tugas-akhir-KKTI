@@ -134,7 +134,7 @@ Perintah yang dipakai: `python src/main.py benchmark --ascon-max-size 1MB`. Asco
 - Kunci dan data tidak dihapus dari memori setelah dipakai (batasan umum Python).
 - Keamanan sepenuhnya bergantung pada kekuatan passphrase pengguna. Metadata seperti ukuran arsip tidak disembunyikan.
 - Format file arsip terenkripsi (header, penyimpanan salt dan nonce ke berkas) belum dibuat; proyek ini berfokus pada benchmark dan pengujian primitif.
-- Ascon-AEAD128 mengikuti implementasi referensi pyascon (mengacu ke draf NIST SP 800-232) dan cocok dengan 19 dari 1089 vektor uji resmi ascon-c yang diuji.
+- Ascon-AEAD128 mengikuti implementasi referensi pyascon (mengacu ke NIST SP 800-232) dan cocok dengan 19 dari 1089 vektor uji resmi ascon-c yang diuji.
 
 ## 12. Pernyataan Penggunaan AI
 Saya menggunakan **Claude (Anthropic)** untuk menyusun kerangka kode (`src/`), pengujian (`tests/`), diagram arsitektur, dan draf README, serta untuk memeriksa kompatibilitas pustaka Ascon.

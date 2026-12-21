@@ -59,7 +59,7 @@ def _argon2_time(params: KdfParams, repeats: int = 3) -> float:
     times = []
     for _ in range(repeats):
         t0 = time.perf_counter()
-        derive_key("passphrase-pengukuran-waktu", new_salt(), 32, params)
+        derive_key(os.urandom(32), new_salt(), 32, params)
         times.append(time.perf_counter() - t0)
     return sum(times) / len(times)
 

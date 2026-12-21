@@ -173,8 +173,30 @@ def test_datagen_ukuran_tepat_dan_deterministik(size):
 
 
 def test_tidak_ada_passphrase_hardcoded():
+    """Tolak string literal yang diisikan ke nama passphrase/password, dan mode ECB, di src/."""
+    import ast
     from pathlib import Path
+
+    def rahasia(nama):
+        nama = (nama or "").lower()
+        return ("passphrase" in nama or "password" in nama) and "placeholder" not in nama
+
+    def teks(node):
+        return isinstance(node, ast.Constant) and isinstance(node.value, (str, bytes)) and bool(node.value)
+
     src = Path(__file__).resolve().parent.parent / "src"
     for path in src.glob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "ECB" not in text, f"mode ECB terdeteksi di {path.name}"
+        for node in ast.walk(ast.parse(text)):
+            pasangan = []
+            if isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                pasangan = [(getattr(t, "id", getattr(t, "attr", "")), node.value) for t in targets]
+            elif isinstance(node, ast.keyword):
+                pasangan = [(node.arg, node.value)]
+            elif isinstance(node, ast.Call) and node.args:
+                if getattr(node.func, "id", getattr(node.func, "attr", "")) == "derive_key":
+                    pasangan = [("passphrase", node.args[0])]
+            for nama, nilai in pasangan:
+                assert not (rahasia(nama) and teks(nilai)), f"passphrase hardcoded di {path.name}:{nilai.lineno}"

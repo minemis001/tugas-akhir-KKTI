@@ -1,5 +1,5 @@
 # Versi di bawah adalah versi yang dipakai saat pengembangan (cek ulang dengan: pip freeze)
-cryptography>=43        # AES-256-GCM, ChaCha20-Poly1305, ARC4 (hanya uji T4); diuji dengan 50.0.2
+cryptography>=43        # AES-256-GCM, ChaCha20-Poly1305, ARC4 (hanya uji T4); diuji dengan 51.0.1
 argon2-cffi>=23.1       # Argon2id; diuji dengan 25.1.0
 matplotlib>=3.8         # grafik throughput; diuji dengan 3.11.2
 psutil>=5.9             # membaca RAM untuk device_specs.txt; diuji dengan 7.2.2
