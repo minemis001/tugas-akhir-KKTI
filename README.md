@@ -51,8 +51,8 @@ Alur data: data sintetis dihitung SHA-256-nya, lalu dienkripsi dengan salah satu
 Struktur kode: `src/crypto_core.py` (KDF, AEAD, SHA-256, RC4), `src/datagen.py` (data sintetis), `src/benchmark.py` (pengukuran dan CSV), `src/plotting.py` (grafik), `src/specs.py` (spesifikasi perangkat), `src/main.py` (CLI), `src/make_diagram.py` (diagram).
 
 ## 6. Prasyarat
-- Python 3.11+ (dikembangkan dengan Python 3.12)
-- OS yang telah diuji: [isi OS perangkat Anda, mis. Windows 11]
+- Python 3.11+ (diuji dengan Python 3.14.2)
+- OS yang telah diuji: Windows 11
 
 ## 7. Instalasi
 ```bash
@@ -104,13 +104,26 @@ Ringkasan hasil (detail di [`tests/README.md`](tests/README.md), bukti di `resul
 
 | No | Skenario | Status |
 |---|---|---|
-| 1 | Fungsi normal | [isi setelah menjalankan pytest] |
-| 2 | Kunci/kredensial salah | [isi] |
-| 3 | Manipulasi data | [isi] |
-| 4 | Ancaman spesifik: RC4 tanpa integritas vs AEAD | [isi] |
-| 5 | Kinerja | [isi] |
+| 1 | Fungsi normal | Lulus 8/9 kasus; Ascon-AEAD128 50 MB dilewati |
+| 2 | Kunci/kredensial salah | Lulus, 12/12 ditolak |
+| 3 | Manipulasi data | Lulus, 18/18 ditolak |
+| 4 | Ancaman spesifik: RC4 tanpa integritas vs AEAD | Lulus: RC4 menerima data rusak, AEAD menolak |
+| 5 | Kinerja | Lulus; Ascon-AEAD128 50 MB tidak diukur |
 
-**Hasil benchmark:** [isi ringkasan angka dari `results/benchmark.csv` setelah benchmark dijalankan di perangkat Anda]
+**Hasil benchmark** (throughput MB/s, rata-rata ± simpangan baku, 10 ulangan):
+
+| Algoritma | Ukuran | Enkripsi | Dekripsi |
+|---|---|---|---|
+| AES-256-GCM | 1 KB | 23,8 ± 2,6 | 142,4 ± 20,1 |
+| AES-256-GCM | 1 MB | 2105 ± 106 | 2382 ± 116 |
+| AES-256-GCM | 50 MB | 1920 ± 340 | 1834 ± 245 |
+| ChaCha20-Poly1305 | 1 KB | 23,3 ± 1,5 | 139,7 ± 13,8 |
+| ChaCha20-Poly1305 | 1 MB | 1246 ± 158 | 1379 ± 100 |
+| ChaCha20-Poly1305 | 50 MB | 1112 ± 115 | 1144 ± 93 |
+| Ascon-AEAD128 | 1 KB | 0,42 ± 0,05 | 0,41 ± 0,07 |
+| Ascon-AEAD128 | 1 MB | 0,23 ± 0,07 | 0,22 ± 0,06 |
+
+Perintah yang dipakai: `python src/main.py benchmark --ascon-max-size 1MB`. Ascon-AEAD128 50 MB dilewati karena percobaannya tidak selesai setelah lebih dari 3 jam. Waktu enkripsi Ascon 1 MB naik dari 2,9 detik (ulangan 1) menjadi 5,8 detik (ulangan 8); penyebabnya belum diverifikasi.
 
 **Lingkungan uji:** lihat `results/device_specs.txt` (CPU, RAM, OS, versi Python, versi pustaka).
 
@@ -121,11 +134,10 @@ Ringkasan hasil (detail di [`tests/README.md`](tests/README.md), bukti di `resul
 - Kunci dan data tidak dihapus dari memori setelah dipakai (batasan umum Python).
 - Keamanan sepenuhnya bergantung pada kekuatan passphrase pengguna. Metadata seperti ukuran arsip tidak disembunyikan.
 - Format file arsip terenkripsi (header, penyimpanan salt dan nonce ke berkas) belum dibuat; proyek ini berfokus pada benchmark dan pengujian primitif.
-- Ascon-AEAD128 mengikuti implementasi referensi pyascon (mengacu ke draf NIST SP 800-232) dan cocok dengan vektor uji resmi ascon-c.
+- Ascon-AEAD128 mengikuti implementasi referensi pyascon (mengacu ke draf NIST SP 800-232) dan cocok dengan 19 dari 1089 vektor uji resmi ascon-c yang diuji.
 
 ## 12. Pernyataan Penggunaan AI
-[Konfirmasi dan sesuaikan dengan alat yang benar-benar Anda pakai.]
-Saya menggunakan **Claude (Anthropic)** untuk menyusun kerangka kode (`src/`), pengujian (`tests/`), diagram arsitektur, dan draf README, serta untuk memeriksa kompatibilitas pustaka Ascon. Seluruh kode dan hasil telah saya periksa dan saya pahami.
+Saya menggunakan **Claude (Anthropic)** untuk menyusun kerangka kode (`src/`), pengujian (`tests/`), diagram arsitektur, dan draf README, serta untuk memeriksa kompatibilitas pustaka Ascon. Saya menggunakan **Gemini (Google)** untuk [ISI: bagian yang dibantu Gemini].
 
 ## 13. Referensi
 1. M. Dworkin, "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC," NIST SP 800-38D, 2007.
